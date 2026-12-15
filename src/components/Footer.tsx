@@ -1,5 +1,6 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "../data/content";
+import { telemetry } from "../lib/telemetry";
 
 export default function Footer() {
   return (
@@ -20,8 +21,21 @@ export default function Footer() {
           </span>
           <p className="min-w-0">
             <span className="block font-bold">Contact {contact.name} for more info:</span>
-            <a href={`mailto:${contact.email}`} className="break-all text-white/80 underline-offset-2 hover:underline">
+            <a
+              href={`mailto:${contact.email}`}
+              onClick={() => telemetry.track("contact_click", { method: "email", source: "footer" })}
+              className="break-all text-white/80 underline-offset-2 hover:underline"
+            >
               {contact.email}
+            </a>
+            <span className="text-white/50"> · </span>
+            <a
+              href={contact.phoneHref}
+              onClick={() => telemetry.track("contact_click", { method: "phone", source: "footer" })}
+              className="whitespace-nowrap text-white/80 underline-offset-2 hover:underline"
+            >
+              <Phone size={14} className="mr-1 inline align-[-2px]" aria-hidden />
+              {contact.phoneDisplay}
             </a>
           </p>
         </div>

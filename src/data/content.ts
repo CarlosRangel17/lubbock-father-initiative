@@ -50,51 +50,61 @@ export const highlights = [
 
 export const contact = {
   name: "Tyson Bethany",
-  role: "YWCA Fatherhood Director",
+  role: "Fatherhood Director",
   email: "tyson.bethany@ywcalubbock.org",
+  phoneDisplay: "806.893.1062",
+  phoneHref: "tel:+18068931062",
   address: "6501 University Avenue",
   site: "ywcalubbock.org",
 };
 
-export const testimonials = [
+export type Testimonial = {
+  quote: string;
+  who: string;
+  meta: string;
+  featured: boolean;
+};
+
+/** Built-in sample quotes, used when no testimonials CSV is configured or it fails to load. */
+export const testimonials: Testimonial[] = [
   {
     quote:
       "I used to leave the room when my son got loud. Week four, I learned to get down on his level and just listen. He climbs in my lap now.",
     who: "Graduate dad",
     meta: "Reflection, week 12",
-    kind: "Graduate reflection",
+    featured: false,
   },
   {
     quote: "Nobody here is perfect and nobody pretends to be. That is why it works.",
     who: "Cohort member",
     meta: "Group discussion",
-    kind: "Group discussion",
+    featured: false,
   },
   {
     quote:
       "Showing up on time, every Wednesday, became the thing my daughter could count on. She noticed before I did.",
     who: "Graduate dad",
     meta: "Reflection, week 12",
-    kind: "Graduate reflection",
+    featured: false,
   },
   {
     quote:
       "Cohort summary: every dad completed the check-in on co-parenting communication, and most said they now plan one-on-one time each week.",
     who: "Facilitator notes",
     meta: "Cohort success summary",
-    kind: "Cohort summary",
+    featured: true,
   },
   {
     quote: "Childcare in the next room meant I could actually focus. First time I heard other dads say what I was thinking.",
     who: "Graduate dad",
     meta: "Reflection, week 8",
-    kind: "Graduate reflection",
+    featured: false,
   },
   {
     quote: "We talked about what we got from our own fathers, what to keep, and what to leave behind.",
     who: "Cohort member",
     meta: "Group discussion",
-    kind: "Group discussion",
+    featured: false,
   },
 ];
 

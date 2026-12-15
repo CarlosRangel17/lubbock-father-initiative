@@ -1,9 +1,23 @@
+export type IntakeTab = "cohort_interest" | "family_support";
+
+/** Every interactive event carries a `source` tag identifying the UI surface that fired it. */
 export type TelemetryEvents = {
-  intake_form_start: { path: "wizard" | "google_form" };
-  intake_step_complete: { step_index: number; step_name: string };
-  intake_form_submit_success: { track: string; queued: boolean };
-  intake_form_submit_error: { reason: string };
-  intake_config_error: { code: string };
+  // Intake portal
+  intake_tab_switch: { tab: IntakeTab; source: "intake_portal" };
+  intake_form_start: { path: IntakeTab; source: "intake_portal" };
+  intake_form_new_tab: { path: IntakeTab; source: "intake_portal" };
+  intake_config_error: { code: string; source: "intake_portal" };
+  intake_cta_click: { slot_id: string; intent: "enroll" | "refer"; source: "schedule_matrix" };
+  // Contact buttons
+  contact_click: { method: "email" | "phone"; source: "facilitator_spotlight" | "footer" | "newsletter_fallback" | "schedule_referral" };
+  // Events hub
+  event_register_click: { event_id: string; source: "featured_event_card" | "flyer_lightbox" };
+  flyer_lightbox_open: { event_id: string; source: "featured_event_card" | "flyer_showcase" };
+  // Newsletter
+  newsletter_subscribe: { source: "newsletter_banner"; delivery: "webhook" };
+  newsletter_subscribe_error: { source: "newsletter_banner"; reason: "invalid_email" | "network" | "unconfigured" };
+  newsletter_archive_click: { source: "newsletter_banner" };
+  // Existing
   zoom_link_clicked: { group_id: string };
   resource_flyer_download: { resource_id: string };
 };
