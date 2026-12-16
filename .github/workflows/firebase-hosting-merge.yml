@@ -11,12 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true # flyers and headshot live in Git LFS
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: yarn install && yarn build
         env:
           VITE_GOOGLE_FORM_URL: ${{ secrets.VITE_GOOGLE_FORM_URL }}
+          VITE_FAMILY_SUPPORT_FORM_URL: ${{ secrets.VITE_FAMILY_SUPPORT_FORM_URL }}
+          VITE_TESTIMONIALS_CSV_URL: ${{ secrets.VITE_TESTIMONIALS_CSV_URL }}
+          VITE_EVENTS_CSV_URL: ${{ secrets.VITE_EVENTS_CSV_URL }}
+          VITE_NEWSLETTER_WEBHOOK_URL: ${{ secrets.VITE_NEWSLETTER_WEBHOOK_URL }}
+          VITE_YWCA_NEWSLETTER_ARCHIVE_URL: ${{ secrets.VITE_YWCA_NEWSLETTER_ARCHIVE_URL }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

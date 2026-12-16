@@ -19,11 +19,11 @@
   --secondary-foreground: #0f2d59;
   --muted: #eef1f6;
   --muted-foreground: #4b5a73;
-  --accent: #2563eb;
+  --accent: #0f2d59;
   --accent-foreground: #ffffff;
   --border: #d8dfeb;
-  --ring: #2563eb;
-  --active: #2563eb;
+  --ring: #f25c22;
+  --active: #0f2d59;
   --hero: #0f2d59;
   --radius: 0.75rem;
 }

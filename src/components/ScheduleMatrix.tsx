@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { ArrowRight, Check, Sun, Sunset, UserPlus } from "lucide-react";
-import { tracks, type Slot } from "../data/content";
+import { contact, tracks, type Slot } from "../data/content";
+import { telemetry } from "../lib/telemetry";
 import { btnPrimary, SectionHead } from "./ui";
 
 const periodIcon = { Evening: Sunset, Morning: Sun, "Mid-day": Sun } as const;
 
-export default function ScheduleMatrix({ onEnroll }: { onEnroll: (slotId: string, referral: boolean) => void }) {
+export default function ScheduleMatrix({ onEnroll }: { onEnroll: (slotId: string) => void }) {
   const [trackId, setTrackId] = useState<"A" | "B">("A");
   const [slotId, setSlotId] = useState<string>(tracks[0].slots[0].id);
   const track = tracks.find((t) => t.id === trackId)!;
@@ -81,15 +82,25 @@ export default function ScheduleMatrix({ onEnroll }: { onEnroll: (slotId: string
             <Check size={16} className="text-active" /> Childcare support available
           </p>
           <div className="mt-5 grid gap-2">
-            <button className={btnPrimary} onClick={() => onEnroll(slot.id, false)}>
+            <button
+              className={btnPrimary}
+              onClick={() => {
+                telemetry.track("intake_cta_click", { slot_id: slot.id, intent: "enroll", source: "schedule_matrix" });
+                onEnroll(slot.id);
+              }}
+            >
               Start my intake <ArrowRight size={18} />
             </button>
-            <button
-              onClick={() => onEnroll(slot.id, true)}
+            <a
+              href={`mailto:${contact.email}?subject=${encodeURIComponent(`Referral for ${slot.day} ${slot.time} session`)}`}
+              onClick={() => {
+                telemetry.track("intake_cta_click", { slot_id: slot.id, intent: "refer", source: "schedule_matrix" });
+                telemetry.track("contact_click", { method: "email", source: "schedule_referral" });
+              }}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-bold hover:border-active hover:text-active"
             >
-              <UserPlus size={16} /> Refer a dad for this session
-            </button>
+              <UserPlus size={16} aria-hidden /> Refer a dad for this session
+            </a>
           </div>
         </aside>
       </div>

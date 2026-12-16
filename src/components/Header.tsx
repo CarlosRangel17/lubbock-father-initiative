@@ -4,6 +4,7 @@ import { btnPrimary } from "./ui";
 const links = [
   ["Schedule", "#schedule"],
   ["Join", "#intake"],
+  ["Events", "#events"],
   ["Stories", "#stories"],
   ["Resources", "#resources"],
   ["Zoom", "#zoom"],
